@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; connect-src wss://broker.emqx.io:8084; img-src 'self' data:">
+<title>Meeting storyboard &amp; whiteboard</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 system-ui,sans-serif;background:#f6f5f1;color:#1d2433}
+main{max-width:1100px;margin:auto;padding:20px 16px 48px}
+h1{margin:0 0 4px;font-size:1.8rem}h2{margin:32px 0 10px;font-size:1.25rem}
+nav a{margin-right:14px;color:#2849a8}
+.story{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;list-style:none;padding:0}
+.story li{background:#fff;border:2px solid #1d2433;border-radius:10px;padding:12px}
+.story .art{font-size:2.3rem;background:#eef1fa;border-radius:6px;text-align:center;padding:10px;white-space:nowrap}
+.story h3{margin:10px 0 4px;font-size:1rem}.story p{margin:0;font-size:.9rem}
+.warn{background:#fff3cd;border:1px solid #d9a400;border-radius:8px;padding:10px 12px;font-size:.9rem}
+form{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+input,select,form button{font:inherit;padding:8px 10px;border-radius:8px;border:1px solid #99a}
+input{flex:1;min-width:200px}
+form button{background:#2849a8;color:#fff;border:0}form button:disabled{background:#999}
+#status.on{color:#146c2e}#status.off{color:#a11}
+#wrap{overflow:auto;height:70vh;border:2px solid #1d2433;border-radius:10px;background:#fff}
+#board{position:relative;width:1200px;height:800px;background-image:radial-gradient(#cfd3dd 1px,transparent 1px);background-size:20px 20px}
+.note{position:absolute;width:170px;height:130px;padding:22px 10px 8px;box-shadow:0 3px 8px #0003;cursor:grab;touch-action:none;user-select:none}
+.note p{margin:0;height:100%;overflow:auto;font-size:.88rem;line-height:1.3;white-space:pre-wrap;overflow-wrap:anywhere}
+.note button{position:absolute;top:0;right:0;border:0;background:none;font-size:1.2rem;cursor:pointer;padding:0 8px}
+.c0{background:#ffe97a}.c1{background:#b9e6ff}.c2{background:#c9f2b4}.c3{background:#ffc9d8}
+small{color:#555}
+</style>
+</head>
+<body>
+<main>
+<h1>Meeting storyboard &amp; whiteboard</h1>
+<p>26 November 2026. A high-level recap of the meeting so far, up to about 18:00 IST.</p>
+<nav><a href="#summary">Summary</a><a href="#storyboard">Storyboard</a><a href="#whiteboard">Whiteboard</a></nav>
+
+<h2 id="summary">Summary</h2>
+<ul>
+<li><b>A reusable enterprise intelligence platform:</b> connect data sources, clean them into trusted "golden" data, add ontology and provenance as a context layer, run persona-based agents (including a Socratic investigator) and deliver results through a consumption layer.</li>
+<li><b>On its roadmap:</b> a connector registry, agent and skill libraries, tiered cost control, versioning and deprecation, guardrails, usage metering and an SOP engine.</li>
+<li><b>A webcam demo:</b> anime imagery superimposed on live video, which led to a discussion about faked and AI-avatar interviews.</li>
+<li><b>AI in the meeting:</b> an AI teammate introduced itself and took a counting test, and AI note-takers tried joining the call.</li>
+</ul>
+
+<h2 id="storyboard">Storyboard</h2>
+<ol class="story">
+<li><div class="art">🗄️ ➜ 🧹 ➜ ✨</div><h3>1. From raw to golden data</h3><p>Many sources are ingested, de-duplicated, reconciled with evidence and turned into trusted data.</p></li>
+<li><div class="art">🕸️ 🔗 🧾</div><h3>2. A context layer</h3><p>Ontology and provenance record how things relate, who approved them and which version is current.</p></li>
+<li><div class="art">🧑‍💼 🤖 🔍</div><h3>3. Agents for each persona</h3><p>Agents answer questions. A Socratic investigator keeps asking until it finds something unusual.</p></li>
+<li><div class="art">📊 ✅ 🔔</div><h3>4. Consumption</h3><p>Decisions, recommendations, actions and changes reach the people who need them.</p></li>
+<li><div class="art">🧰 📚 🛡️</div><h3>5. Built to be reused</h3><p>Connectors, agent and skill libraries, versioning and deprecation, guardrails, usage metering and an SOP engine.</p></li>
+<li><div class="art">📏 ➜ 🐣 ➜ 🦅</div><h3>6. Cheapest answer first</h3><p>Rules first, then small models, then open-weight models, then frontier models.</p></li>
+<li><div class="art">📹 🎭 🦊</div><h3>7. Anime on webcam</h3><p>A live demo layers anime imagery over a person's video using open video tools.</p></li>
+<li><div class="art">🕵️ 💻 ❓</div><h3>8. Who is really there?</h3><p>The same tricks could fake interviews, including with AI avatars. Can they be detected?</p></li>
+<li><div class="art">🎙️ 🔢 📝</div><h3>9. AI joins the call</h3><p>An AI teammate says hello and counts to twenty; AI note-takers queue to join.</p></li>
+</ol>
+
+<h2 id="whiteboard">Shared whiteboard</h2>
+<p class="warn"><b>Do not post confidential, client or personal information.</b> Anyone with the link can read, add, move and delete notes, without logging in. Notes pass through and are stored on a free public message relay (broker.emqx.io), which is not private and does not guarantee that notes are kept.</p>
+<p id="status" role="status" class="off">○ Connecting…</p>
+<form id="form">
+<input id="text" maxlength="200" placeholder="Your idea, question or comment (200 characters)" aria-label="Note text" required>
+<select id="color" aria-label="Note colour"><option value="0">Yellow: idea</option><option value="1">Blue: question</option><option value="2">Green: action</option><option value="3">Pink: concern</option></select>
+<button id="add" disabled>Add note</button>
+</form>
+<div id="wrap"><div id="board"></div></div>
+<small><span id="count"></span>. Drag a note (or use arrow keys) to move it. On a phone, swipe the empty board to scroll.</small>
+<noscript><p class="warn">The whiteboard needs JavaScript.</p></noscript>
+</main>
+<script type="module" src="board.js"></script>
+</body>
+</html>
