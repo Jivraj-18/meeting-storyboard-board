@@ -40,6 +40,7 @@ function handle(head, body) {
     send(packet(0x82, [0, 1, ...str(`${ROOM}/+`), 0]));
   } else if (type === 9) {                // SUBACK
     if (body[2] === 0x80) return ws.close();
+    [...notes.keys()].forEach(remove);    // after a reconnect, reload from the relay
     ready = true; status(true);
   } else if (type === 3) {                // PUBLISH
     const tl = (body[0] << 8) | body[1];
@@ -129,7 +130,7 @@ function makeNote(id) {
 
 function count() { $('count').textContent = `${notes.size}/${MAX_NOTES} notes`; }
 function status(on) {
-  $('status').textContent = on ? '● Live: shared with everyone on this page' : '○ Not connected: the board is not being shared right now. Retrying…';
+  $('status').textContent = on ? '● Connected to the shared relay' : '○ Not connected: the board is not being shared right now. Retrying…';
   $('status').className = on ? 'on' : 'off';
   $('add').disabled = !on;
 }
